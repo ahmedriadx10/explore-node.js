@@ -1,16 +1,15 @@
 import { createServer, IncomingMessage, Server, ServerResponse } from "http";
-import routeHandler from './routes/route';
+import routeHandler from "./routes/route";
 
-const server:Server=createServer((req:IncomingMessage,res:ServerResponse)=>{
+import dotenv from "dotenv";
 
-  
-routeHandler(req,res)
+dotenv.config();
+const server: Server = createServer(
+  (req: IncomingMessage, res: ServerResponse) => {
+    routeHandler(req, res);
+  },
+);
 
-})
-
-
-server.listen(5000,()=>{
-
-  console.log('Server is running fine')
-})
-
+server.listen(process.env.PORT, () => {
+  console.log(`Server is running on port ${process.env.PORT}`);
+});
